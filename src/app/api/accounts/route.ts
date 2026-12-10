@@ -5,13 +5,13 @@ import {
   listPublicAccounts,
   verifyAndPreview,
 } from "@/lib/accounts";
-import { isPlatformId } from "@/lib/platforms/config";
+import { isPlatformId, PLATFORMS } from "@/lib/platforms/config";
 import { assertSameOriginMutation } from "@/lib/http";
 import { isAuthenticated } from "@/lib/auth";
 
 const createSchema = z.object({
   platform: z.string(),
-  label: z.string().min(1).max(120),
+  label: z.string().trim().max(120).optional().default(""),
   secret: z.string().min(3),
 });
 
@@ -46,7 +46,12 @@ export async function POST(request: Request) {
 
   try {
     const profile = await verifyAndPreview(platform, secret);
-    const account = createAccount({ platform, label, secret, profile });
+    const account = createAccount({
+      platform,
+      label: label || profile.displayName || PLATFORMS[platform].name,
+      secret,
+      profile,
+    });
     return NextResponse.json({ account }, { status: 201 });
   } catch (error) {
     const message =
