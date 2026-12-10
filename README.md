@@ -1,5 +1,7 @@
 # Account Vault
 
+Dépôt public : [github.com/luoxthedev/account-dashboard](https://github.com/luoxthedev/account-dashboard)
+
 Dashboard web **privé** et **lecture seule** pour regrouper plusieurs comptes (Discord, Spotify, Roblox, Minecraft) dans une seule interface. Les jetons et cookies restent sur votre machine dans une base **SQLite** locale ; le site ne fait qu’afficher les profils et ne déclenche aucune action sur vos comptes.
 
 ## Fonctionnalités
