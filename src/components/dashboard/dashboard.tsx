@@ -12,7 +12,8 @@ import { cn } from "@/lib/utils";
 import { AccountPass, AccountPassSkeleton } from "./account-pass";
 import { AddAccountDialog } from "./add-account-dialog";
 import { RemoveAccountDialog } from "./remove-account-dialog";
-import { PlatformDot, PlatformMark } from "./platform-mark";
+import { PlatformDot } from "./platform-mark";
+import { PlatformPicker } from "./platform-picker";
 import { Toaster, useToast } from "./toaster";
 import { VaultMark } from "./vault-mark";
 
@@ -295,7 +296,9 @@ function DashboardView({ initialAccounts, platforms, passwordProtected }: Props)
               <FilterChip active={effectiveFilter === "all"} onClick={() => setFilter("all")} count={accounts.length}>
                 Tous
               </FilterChip>
-              {platforms.map((p) => (
+              {platforms
+                .filter((p) => counts.byPlatform[p.id] > 0 || effectiveFilter === p.id)
+                .map((p) => (
                 <FilterChip
                   key={p.id}
                   active={effectiveFilter === p.id}
@@ -454,26 +457,12 @@ function Welcome({
     <div className="rounded-[20px] bg-card p-6 ring-1 ring-border sm:p-10">
       <h2 className="text-2xl font-semibold tracking-[-0.02em]">Ajoutez votre premier compte</h2>
       <p className="mt-2 max-w-[60ch] text-muted-foreground">
-        Choisissez une plateforme. Il vous faudra le token ou le cookie de session du compte : on
-        vous indique où le trouver.
+        Choisissez une plateforme. Selon le cas, il vous faudra un token, un cookie de session ou
+        simplement votre pseudo : on vous indique où le trouver.
       </p>
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {platforms.map((p) => (
-          <li key={p.id}>
-            <button
-              type="button"
-              onClick={() => onPick(p.id)}
-              className="flex h-full w-full flex-col items-start gap-3 rounded-2xl bg-surface p-4 text-left ring-1 ring-border transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <PlatformMark platform={p} className="size-10" />
-              <span>
-                <span className="block font-heading text-lg font-semibold">{p.name}</span>
-                <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">{p.description}</span>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-8">
+        <PlatformPicker platforms={platforms} onPick={onPick} />
+      </div>
     </div>
   );
 }

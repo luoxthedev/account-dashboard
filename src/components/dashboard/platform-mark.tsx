@@ -14,12 +14,12 @@ export function PlatformMark({
     <span
       aria-hidden
       className={cn(
-        "inline-flex size-9 shrink-0 items-center justify-center rounded-[10px] font-heading text-lg font-bold leading-none",
+        "inline-flex size-9 shrink-0 items-center justify-center rounded-[10px] font-heading text-lg font-bold leading-none tracking-[-0.04em]",
         className,
       )}
       style={{ backgroundColor: platform.accent, color: readableOn(platform.accent) }}
     >
-      {platform.name.charAt(0)}
+      {platform.mark}
     </span>
   );
 }

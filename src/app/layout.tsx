@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Account Vault",
   description:
-    "Vos comptes Discord, Spotify, Roblox et Minecraft réunis sur une seule page, en lecture seule.",
+    "Vos comptes Discord, Spotify, Roblox, Minecraft, Steam, GitHub, Bluesky, Chess.com et Lichess réunis sur une seule page, en lecture seule.",
 };
 
 export const viewport: Viewport = {

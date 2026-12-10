@@ -50,6 +50,22 @@ export function profileDetails(
     known.add(key);
     return extra[key];
   };
+  /** Ajoute un nombre formaté à la française (1 234, 36,1 M) s’il est présent. */
+  const count = (key: string, label: string) => {
+    const value = take(key);
+    if (value !== undefined) details.push({ label, value: formatCount(Number(value)) });
+  };
+  const text = (key: string, label: string, map?: Record<string, string>) => {
+    const value = take(key);
+    if (value !== undefined && value !== "") {
+      const raw = String(value);
+      details.push({ label, value: map?.[raw.toLowerCase()] ?? raw });
+    }
+  };
+  const flag = (key: string, label: string) => {
+    const value = take(key);
+    if (value !== undefined) details.push({ label, value: yesNo(value) });
+  };
 
   switch (platform) {
     case "discord": {
@@ -71,10 +87,7 @@ export function profileDetails(
       }
       const followers = take("followers");
       if (followers !== undefined) {
-        details.push({
-          label: "Abonnés",
-          value: Number(followers).toLocaleString("fr-FR"),
-        });
+        details.push({ label: "Abonnés", value: formatCount(Number(followers)) });
       }
       const country = take("country");
       if (country) {
@@ -96,6 +109,47 @@ export function profileDetails(
       }
       break;
     }
+    case "steam": {
+      text("onlineState", "Statut");
+      flag("publicProfile", "Profil public");
+      text("memberSince", "Membre depuis");
+      text("location", "Pays");
+      const vac = take("vacBanned");
+      if (vac) details.push({ label: "Bannissement VAC", value: "Oui" });
+      break;
+    }
+    case "github": {
+      count("publicRepos", "Dépôts publics");
+      count("privateRepos", "Dépôts privés");
+      count("followers", "Abonnés");
+      text("plan", "Offre", { free: "Gratuite", pro: "Pro" });
+      break;
+    }
+    case "bluesky": {
+      count("followers", "Abonnés");
+      count("follows", "Abonnements");
+      count("posts", "Posts");
+      break;
+    }
+    case "chesscom":
+    case "lichess": {
+      text("title", "Titre");
+      count("rapid", "Rapide");
+      count("blitz", "Blitz");
+      count("bullet", "Bullet");
+      count("games", "Parties jouées");
+      count("followers", "Abonnés");
+      text("membership", "Abonnement", {
+        basic: "Gratuit",
+        premium: "Premium",
+        staff: "Équipe",
+        closed: "Fermé",
+      });
+      flag("patron", "Soutien Lichess");
+      const country = take("country");
+      if (country) details.push({ label: "Pays", value: countryName(String(country)) });
+      break;
+    }
   }
 
   for (const [key, value] of Object.entries(extra)) {
@@ -107,6 +161,12 @@ export function profileDetails(
   }
 
   return details;
+}
+
+function formatCount(n: number): string {
+  return n >= 100_000
+    ? new Intl.NumberFormat("fr-FR", { notation: "compact", maximumFractionDigits: 1 }).format(n)
+    : n.toLocaleString("fr-FR");
 }
 
 function countryName(code: string): string {

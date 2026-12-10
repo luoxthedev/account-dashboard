@@ -3,6 +3,11 @@ export const PLATFORM_IDS = [
   "spotify",
   "roblox",
   "minecraft",
+  "steam",
+  "github",
+  "bluesky",
+  "chesscom",
+  "lichess",
 ] as const;
 
 export type PlatformId = (typeof PLATFORM_IDS)[number];
@@ -16,9 +21,18 @@ export type AccountProfile = {
   extra?: Record<string, string | number | boolean>;
 };
 
+/**
+ * secret : token ou cookie de session (privé, à ne jamais partager).
+ * public : simple pseudo ou lien de profil public, aucun secret demandé.
+ */
+export type CredentialKind = "secret" | "public";
+
 export type PlatformDefinition = {
   id: PlatformId;
   name: string;
+  /** Une ou deux lettres affichées dans la pastille de la plateforme. */
+  mark: string;
+  credentialKind: CredentialKind;
   description: string;
   secretLabel: string;
   secretPlaceholder: string;

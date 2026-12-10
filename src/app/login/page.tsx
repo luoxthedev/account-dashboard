@@ -117,7 +117,7 @@ function LoginForm() {
         </form>
       </div>
       <p className="mt-5 px-2 text-center text-xs leading-relaxed text-balance text-muted-foreground">
-        Vos comptes Discord, Spotify, Roblox et Minecraft, en lecture seule.
+        Tous vos comptes de jeux et de réseaux sur une page, en lecture seule.
       </p>
     </div>
   );

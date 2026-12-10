@@ -18,6 +18,7 @@ import { Textarea } from "@/components/ui/textarea";
 import type { PlatformMeta, PublicAccount } from "@/types/dashboard";
 import type { PlatformId } from "@/lib/platforms/types";
 import { PlatformMark } from "./platform-mark";
+import { PlatformPicker } from "./platform-picker";
 
 type Props = {
   open: boolean;
@@ -44,6 +45,7 @@ export function AddAccountDialog({
   const [loading, setLoading] = useState(false);
 
   const platform = platforms.find((p) => p.id === platformId) ?? null;
+  const isPublic = platform?.credentialKind === "public";
 
   function choose(id: PlatformId | null) {
     setPlatformId(id);
@@ -80,32 +82,14 @@ export function AddAccountDialog({
 
   return (
     <Dialog open={open} onOpenChange={(next) => !loading && onOpenChange(next)}>
-      <DialogContent className="gap-5 p-5 sm:max-w-lg">
+      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-5 overflow-y-auto p-5 sm:max-w-lg">
         {!platform ? (
           <>
             <DialogHeader>
               <DialogTitle className="text-xl font-semibold">Ajouter un compte</DialogTitle>
               <DialogDescription>Sur quelle plateforme est ce compte ?</DialogDescription>
             </DialogHeader>
-            <ul className="grid gap-2 sm:grid-cols-2">
-              {platforms.map((p) => (
-                <li key={p.id}>
-                  <button
-                    type="button"
-                    onClick={() => choose(p.id)}
-                    className="flex h-full w-full items-start gap-3 rounded-xl p-3 text-left ring-1 ring-border transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <PlatformMark platform={p} />
-                    <span className="min-w-0">
-                      <span className="block font-heading font-semibold">{p.name}</span>
-                      <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">
-                        {p.description}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <PlatformPicker platforms={platforms} onPick={choose} size="compact" />
           </>
         ) : (
           <form onSubmit={handleSubmit} className="grid gap-5">
@@ -132,19 +116,35 @@ export function AddAccountDialog({
 
             <div className="grid gap-2">
               <Label htmlFor="secret">{platform.secretLabel}</Label>
-              <Textarea
-                id="secret"
-                placeholder={platform.secretPlaceholder}
-                value={secret}
-                onChange={(e) => setSecret(e.target.value)}
-                required
-                rows={3}
-                spellCheck={false}
-                autoComplete="off"
-                autoFocus
-                aria-describedby="secret-hint"
-                className="min-h-20 resize-none font-mono text-xs break-all"
-              />
+              {isPublic ? (
+                <Input
+                  id="secret"
+                  placeholder={platform.secretPlaceholder}
+                  value={secret}
+                  onChange={(e) => setSecret(e.target.value)}
+                  required
+                  spellCheck={false}
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  autoFocus
+                  aria-describedby="secret-hint"
+                  className="h-9"
+                />
+              ) : (
+                <Textarea
+                  id="secret"
+                  placeholder={platform.secretPlaceholder}
+                  value={secret}
+                  onChange={(e) => setSecret(e.target.value)}
+                  required
+                  rows={3}
+                  spellCheck={false}
+                  autoComplete="off"
+                  autoFocus
+                  aria-describedby="secret-hint"
+                  className="min-h-20 resize-none font-mono text-xs break-all"
+                />
+              )}
               <details id="secret-hint" className="group text-sm">
                 <summary className="w-fit cursor-pointer rounded-sm text-muted-foreground outline-none select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
                   Où le trouver ?
@@ -185,15 +185,16 @@ export function AddAccountDialog({
 
             <p className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
               <LockKeyhole className="mt-0.5 size-3.5 shrink-0" />
-              Le secret est enregistré uniquement sur ce serveur. Account Vault lit votre profil
-              et ne modifie jamais rien sur le compte.
+              {isPublic
+                ? "Seules les informations publiques du profil sont lues. Aucun mot de passe ni token n’est demandé."
+                : "Le secret est enregistré uniquement sur ce serveur. Account Vault lit votre profil et ne modifie jamais rien sur le compte."}
             </p>
 
             <DialogFooter className="-mx-5 -mb-5 px-5">
               <DialogClose render={<Button variant="outline" className="h-9 px-3" disabled={loading} />}>
                 Annuler
               </DialogClose>
-              <Button type="submit" className="h-9 px-3" disabled={loading || secret.trim().length < 3}>
+              <Button type="submit" className="h-9 px-3" disabled={loading || secret.trim().length < 2}>
                 {loading ? "Vérification du compte…" : "Ajouter le compte"}
               </Button>
             </DialogFooter>

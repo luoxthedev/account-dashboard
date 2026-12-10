@@ -12,7 +12,7 @@ import { isAuthenticated } from "@/lib/auth";
 const createSchema = z.object({
   platform: z.string(),
   label: z.string().trim().max(120).optional().default(""),
-  secret: z.string().min(3),
+  secret: z.string().trim().min(2),
 });
 
 export async function GET() {
