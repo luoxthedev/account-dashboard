@@ -2,7 +2,7 @@
 
 Dépôt public : [github.com/luoxthedev/account-dashboard](https://github.com/luoxthedev/account-dashboard)
 
-Dashboard web **privé** et **lecture seule** pour regrouper plusieurs comptes (Discord, Spotify, Roblox, Minecraft) dans une seule interface. Les jetons et cookies restent sur votre machine dans une base **SQLite** locale ; le site ne fait qu’afficher les profils et ne déclenche aucune action sur vos comptes.
+Dashboard web **privé** et **lecture seule** pour regrouper plusieurs comptes (Discord, Spotify, Roblox, Minecraft, GitHub, Steam, Bluesky, Chess.com, Lichess) dans une seule interface. Les jetons et cookies restent sur votre machine dans une base **SQLite** locale ; le site ne fait qu’afficher les profils et ne déclenche aucune action sur vos comptes.
 
 ## Fonctionnalités
 
@@ -35,12 +35,19 @@ Ouvrez l’application dans le navigateur (port **3456** par défaut).
 
 ## Ajouter un compte
 
-| Plateforme | Credential |
-|------------|------------|
+| Plateforme | À fournir |
+|------------|-----------|
 | **Discord** | Token utilisateur |
 | **Spotify** | Cookie `sp_dc` (session web) |
 | **Roblox** | Cookie `.ROBLOSECURITY` |
 | **Minecraft** | Jeton Bearer Microsoft (Minecraft Services) |
+| **GitHub** | Token d’accès personnel (fine-grained, aucune permission requise) |
+| **Steam** | Lien du profil, SteamID64 ou identifiant personnalisé (profil public) |
+| **Bluesky** | Pseudo (`monpseudo.bsky.social`) ou lien du profil (profil public) |
+| **Chess.com** | Pseudo ou lien du profil (profil public) |
+| **Lichess** | Pseudo ou lien du profil (profil public) |
+
+Pour Steam, Bluesky, Chess.com et Lichess, aucun secret n’est demandé : seules les données publiques du profil sont lues.
 
 Lors de l’ajout, le dashboard vérifie le credential en récupérant le profil une fois, puis enregistre le résultat en local.
 

@@ -1,8 +1,10 @@
-import type { AccountProfile, PlatformId } from "@/lib/platforms/types";
+import type { AccountProfile, CredentialKind, PlatformId } from "@/lib/platforms/types";
 
 export type PlatformMeta = {
   id: PlatformId;
   name: string;
+  mark: string;
+  credentialKind: CredentialKind;
   description: string;
   secretLabel: string;
   secretPlaceholder: string;
