@@ -28,8 +28,19 @@ const globalForDb = globalThis as unknown as {
   __accountVaultDb?: Database.Database;
 };
 
+function resolveDatabaseDir(): string {
+  if (process.env.DATABASE_DIR?.trim()) {
+    return process.env.DATABASE_DIR.trim();
+  }
+  // Vercel (serverless) : seul /tmp est inscriptible ; les données peuvent être réinitialisées au redéploiement.
+  if (process.env.VERCEL) {
+    return "/tmp/account-vault/data";
+  }
+  return path.join(process.cwd(), "data");
+}
+
 function databasePath(): string {
-  const dir = process.env.DATABASE_DIR ?? path.join(process.cwd(), "data");
+  const dir = resolveDatabaseDir();
   fs.mkdirSync(dir, { recursive: true });
   return path.join(dir, "accounts.db");
 }

@@ -50,6 +50,14 @@ Lors de l’ajout, le dashboard vérifie le credential en récupérant le profil
 - **Sécurité** : ne partagez jamais votre base SQLite ni vos cookies. Hébergez ce projet uniquement en local ou derrière un accès réseau de confiance.
 - Les tokens peuvent expirer ; utilisez **Synchroniser** pour mettre à jour l’affichage.
 
+## Déployer sur Vercel
+
+1. Importez le dépôt [luoxthedev/account-dashboard](https://github.com/luoxthedev/account-dashboard) sur [vercel.com](https://vercel.com) (framework **Next.js** détecté automatiquement).
+2. Ajoutez les variables d’environnement (voir `.env.vercel.example`) : au minimum **`DASHBOARD_PASSWORD`** et **`SESSION_SECRET`**.
+3. Déployez. Le fichier `vercel.json` à la racine fixe la commande de build ; `.vercelignore` exclut la base locale `data/`.
+
+Sur Vercel, SQLite est stockée sous **`/tmp`** (inscriptible en serverless). Les comptes peuvent disparaître après un redéploiement ou un cold start : convient à un usage perso/test ; pour une persistance durable, hébergez avec un disque local ou une base gérée.
+
 ## Scripts
 
 - `npm run dev` — serveur de développement
